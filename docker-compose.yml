@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: campusloop-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: campusloop
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - campusloop-data:/var/lib/postgresql/data
+
+volumes:
+  campusloop-data:
