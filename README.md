@@ -2,6 +2,8 @@
 
 Full-stack campus sustainability tracker using **React + Vite**, **Node.js + Express**, **PostgreSQL**, **Google Maps**, and **Chart.js**. It includes a responsive dashboard, searchable bin map, issue reports with photos and map/GPS locations, housekeeping scheduling and completion with measured weights, block leaderboard, analytics, and admin tools.
 
+For production deployment, follow [DEPLOY.md](./DEPLOY.md). It uses Vercel for the frontend, Render for the API, and Neon for PostgreSQL; the Docker database is local development only.
+
 ## Run locally
 
 Requirements: Node.js 20+, npm, and Docker Desktop (or a local PostgreSQL 16 database).

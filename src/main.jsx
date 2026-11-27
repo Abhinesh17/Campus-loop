@@ -560,6 +560,7 @@ function App() {
             <span className="logo-text">campus<span>loop</span></span>
           </div>
           <button className="collapse-sidebar" onClick={() => setSidebarCollapsed(v => !v)} aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}>‹</button>
+          <button className="mobile-close-sidebar" onClick={() => setSidebarOpen(false)} aria-label="Close navigation menu">{Icons.close}</button>
         </div>
 
         <div className="campus-select">
@@ -607,7 +608,7 @@ function App() {
       <main className="main-content">
         {/* Top bar */}
         <header className="topbar">
-          <button className="mobile-menu" onClick={() => setSidebarOpen(true)}>{Icons.menu}</button>
+          <button className="mobile-menu" onClick={() => setSidebarOpen(true)} aria-label="Open navigation menu">{Icons.menu}</button>
           <div className="breadcrumb">
             <span>Workspace</span>
             <span className="bc-sep">/</span>
