@@ -6,6 +6,7 @@ import jwt from 'jsonwebtoken';
 import multer from 'multer';
 import path from 'node:path';
 import { mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { pool } from './db.js';
 
@@ -269,6 +270,13 @@ app.patch('/api/admin/users/:id/role', auth, role('admin'), asyncRoute(async (re
   if (!rows[0]) return res.status(404).json({ error: 'User not found.' });
   res.json(rows[0]);
 }));
+
+// ── Serve React frontend in production ──────────────────────────────────────
+const distPath = path.join(__dirname, '..', 'dist');
+if (existsSync(distPath)) {
+  app.use(express.static(distPath));
+  app.get('*', (_req, res) => res.sendFile(path.join(distPath, 'index.html')));
+}
 
 app.use((err, _req, res, _next) => {
   console.error(err);
