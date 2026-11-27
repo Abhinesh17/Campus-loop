@@ -9,7 +9,9 @@ import './styles.css';
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend, ArcElement, PointElement, LineElement, Filler);
 
 /* ── API helpers ── */
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+// In production, an empty VITE_API_URL means same-origin API requests.
+// During local development, requests use the separate Express server.
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000' : '');
 const getToken = () => localStorage.getItem('campusloop-token');
 async function api(path, options = {}) {
   const isFormData = options.body instanceof FormData;

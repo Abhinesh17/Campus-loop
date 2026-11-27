@@ -283,4 +283,4 @@ app.use((err, _req, res, _next) => {
   if (err instanceof multer.MulterError) return res.status(400).json({ error: err.code === 'LIMIT_FILE_SIZE' ? 'Photo must be 5 MB or smaller.' : 'Photo upload failed.' });
   res.status(500).json({ error: 'Something went wrong. Please try again.' });
 });
-app.listen(PORT, () => console.log(`CampusLoop API listening on http://localhost:${PORT}`));
+app.listen(PORT, '0.0.0.0', () => console.log(`CampusLoop API listening on http://0.0.0.0:${PORT}`));
